@@ -1,0 +1,4032 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paradise Resort & Spa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap");
+
+      .font-serif {
+        font-family: "Playfair Display", serif;
+      }
+      .font-sans {
+        font-family: "Inter", sans-serif;
+      }
+
+      .hero-gradient {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+
+      .card-hover:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .gallery-item {
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .gallery-item:hover {
+        transform: scale(1.05);
+        z-index: 10;
+      }
+
+      .tab-content {
+        display: none;
+      }
+
+      .tab-content.active {
+        display: block;
+        animation: fadeIn 0.5s ease-in;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .nav-link {
+        position: relative;
+        transition: all 0.3s ease;
+      }
+
+      .nav-link:after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 50%;
+        background-color: #667eea;
+        transition: all 0.3s ease;
+      }
+
+      .nav-link.active:after,
+      .nav-link:hover:after {
+        width: 100%;
+        left: 0;
+      }
+
+      .title-bg {
+        background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c);
+        background-size: 400% 400%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: gradientShift 8s ease infinite;
+      }
+
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+    </style>
+  </head>
+  <body class="font-sans bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full z-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <div class="flex items-center">
+            <h1 class="font-serif text-2xl font-bold text-gray-800">
+              Paradise Resort
+            </h1>
+          </div>
+          <div class="hidden md:block">
+            <div class="ml-10 flex items-baseline space-x-8">
+              <a
+                href="#"
+                class="nav-link active text-gray-800 hover:text-blue-600 px-3 py-2 text-sm font-medium"
+                onclick="showTab('home')"
+                >Home</a
+              >
+              <a
+                href="#"
+                class="nav-link text-gray-600 hover:text-blue-600 px-3 py-2 text-sm font-medium"
+                onclick="showTab('about')"
+                >About</a
+              >
+              <a
+                href="#"
+                class="nav-link text-gray-600 hover:text-blue-600 px-3 py-2 text-sm font-medium"
+                onclick="showTab('gallery')"
+                >Gallery</a
+              >
+
+              <a
+                href="#"
+                class="nav-link text-gray-600 hover:text-blue-600 px-3 py-2 text-sm font-medium"
+                onclick="showTab('contact')"
+                >Contact</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Home Tab -->
+    <div id="home" class="tab-content active">
+      <!-- Hero Section -->
+      <section
+        class="hero-gradient min-h-screen flex items-center justify-center text-white pt-16"
+      >
+        <div class="text-center max-w-4xl mx-auto px-4">
+          <h1 class="font-serif text-5xl md:text-7xl font-bold mb-6 title-bg">
+            Paradise Resort & Spa
+          </h1>
+          <p class="text-xl md:text-2xl mb-8 opacity-90">
+            Escape to luxury in our tropical paradise
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <button
+              class="bg-white text-blue-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition duration-300"
+            >
+              Book Now
+            </button>
+            <button
+              class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-blue-600 transition duration-300"
+            >
+              Explore Resort
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Rooms Section -->
+      <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="font-serif text-4xl font-bold text-gray-800 mb-4">
+              Our Top-Rated Rooms
+            </h2>
+            <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+              Discover our most popular accommodations loved by guests worldwide
+            </p>
+          </div>
+          <div class="grid md:grid-cols-3 gap-8">
+            <!-- Sinta Room -->
+            <div
+              class="card-hover bg-white rounded-xl overflow-hidden shadow-lg border border-gray-100 relative"
+            >
+              <div class="absolute top-4 left-4 z-10">
+                <span
+                  class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold"
+                  >Best Seller</span
+                >
+              </div>
+              <div class="relative overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Sinta Room"
+                  class="w-full h-48 object-cover transition duration-300 hover:scale-105"
+                />
+              </div>
+              <div class="p-6">
+                <h3 class="font-serif text-xl font-semibold mb-2">
+                  Sinta Room
+                </h3>
+                <p class="text-gray-600 mb-3">
+                  Ocean view, Free breakfast, Romantic ambiance
+                </p>
+                <div class="flex justify-between items-center mb-4">
+                  <span class="text-2xl font-bold text-blue-600">₱2,500</span>
+                  <span class="text-gray-500 text-sm">per night</span>
+                </div>
+                <button
+                  onclick="showTab('gallery'); showGalleryTab('rooms'); setTimeout(() => openRoomModal('sinta'), 100)"
+                  class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-300"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+
+            <!-- Lakan Room -->
+            <div
+              class="card-hover bg-white rounded-xl overflow-hidden shadow-lg border border-gray-100 relative"
+            >
+              <div class="absolute top-4 left-4 z-10">
+                <span
+                  class="bg-purple-500 text-white px-3 py-1 rounded-full text-sm font-semibold"
+                  >Premium Choice</span
+                >
+              </div>
+              <div class="relative overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Lakan Room"
+                  class="w-full h-48 object-cover transition duration-300 hover:scale-105"
+                />
+              </div>
+              <div class="p-6">
+                <h3 class="font-serif text-xl font-semibold mb-2">
+                  Lakan Room
+                </h3>
+                <p class="text-gray-600 mb-3">
+                  Executive suite, Premium amenities, Butler service
+                </p>
+                <div class="flex justify-between items-center mb-4">
+                  <span class="text-2xl font-bold text-blue-600">₱3,200</span>
+                  <span class="text-gray-500 text-sm">per night</span>
+                </div>
+                <button
+                  onclick="showTab('gallery'); showGalleryTab('rooms'); setTimeout(() => openRoomModal('lakan'), 100)"
+                  class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-300"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+
+            <!-- Diwa Suite -->
+            <div
+              class="card-hover bg-white rounded-xl overflow-hidden shadow-lg border border-gray-100 relative"
+            >
+              <div class="absolute top-4 left-4 z-10">
+                <span
+                  class="bg-yellow-500 text-white px-3 py-1 rounded-full text-sm font-semibold"
+                  >Luxury Suite</span
+                >
+              </div>
+              <div class="relative overflow-hidden">
+                <img
+                  src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Diwa Suite"
+                  class="w-full h-48 object-cover transition duration-300 hover:scale-105"
+                />
+              </div>
+              <div class="p-6">
+                <h3 class="font-serif text-xl font-semibold mb-2">
+                  Diwa Suite
+                </h3>
+                <p class="text-gray-600 mb-3">
+                  Two-story suite, Private terrace, Concierge service
+                </p>
+                <div class="flex justify-between items-center mb-4">
+                  <span class="text-2xl font-bold text-blue-600">₱12,000</span>
+                  <span class="text-gray-500 text-sm">per night</span>
+                </div>
+                <button
+                  onclick="showTab('gallery'); showGalleryTab('rooms'); setTimeout(() => openRoomModal('diwa'), 100)"
+                  class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-300"
+                >
+                  View Details
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Guest Testimonials -->
+      <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="font-serif text-4xl font-bold text-gray-800 mb-4">
+              What Our Guests Are Saying
+            </h2>
+            <p class="text-gray-600 text-lg">
+              Real experiences from our valued guests
+            </p>
+          </div>
+          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Testimonial 1 -->
+            <div class="bg-white rounded-xl p-6 shadow-lg card-hover">
+              <div class="flex items-center mb-4">
+                <img
+                  src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80"
+                  alt="Sarah Johnson"
+                  class="w-12 h-12 rounded-full object-cover mr-4"
+                />
+                <div>
+                  <h4 class="font-semibold text-gray-800">Sarah Johnson</h4>
+                  <div class="flex text-yellow-400">
+                    <span>★★★★★</span>
+                  </div>
+                </div>
+              </div>
+              <p class="text-gray-600 italic">
+                "Absolutely magical! The Sinta Room exceeded all expectations.
+                The ocean view was breathtaking and the service was impeccable."
+              </p>
+            </div>
+
+            <!-- Testimonial 2 -->
+            <div class="bg-white rounded-xl p-6 shadow-lg card-hover">
+              <div class="flex items-center mb-4">
+                <img
+                  src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                  alt="Michael Chen"
+                  class="w-12 h-12 rounded-full object-cover mr-4"
+                />
+                <div>
+                  <h4 class="font-semibold text-gray-800">Michael Chen</h4>
+                  <div class="flex text-yellow-400">
+                    <span>★★★★★</span>
+                  </div>
+                </div>
+              </div>
+              <p class="text-gray-600 italic">
+                "Perfect family vacation! The Hiraya Quad was spacious and the
+                kids loved the pool. We'll definitely be back!"
+              </p>
+            </div>
+
+            <!-- Testimonial 3 -->
+            <div class="bg-white rounded-xl p-6 shadow-lg card-hover">
+              <div class="flex items-center mb-4">
+                <img
+                  src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
+                  alt="Emma Rodriguez"
+                  class="w-12 h-12 rounded-full object-cover mr-4"
+                />
+                <div>
+                  <h4 class="font-semibold text-gray-800">Emma Rodriguez</h4>
+                  <div class="flex text-yellow-400">
+                    <span>★★★★★</span>
+                  </div>
+                </div>
+              </div>
+              <p class="text-gray-600 italic">
+                "The spa treatments were divine and the beachfront location is
+                unbeatable. A true paradise on earth!"
+              </p>
+            </div>
+
+            <!-- Testimonial 4 -->
+            <div class="bg-white rounded-xl p-6 shadow-lg card-hover">
+              <div class="flex items-center mb-4">
+                <img
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80"
+                  alt="David Thompson"
+                  class="w-12 h-12 rounded-full object-cover mr-4"
+                />
+                <div>
+                  <h4 class="font-semibold text-gray-800">David Thompson</h4>
+                  <div class="flex text-yellow-400">
+                    <span>★★★★★</span>
+                  </div>
+                </div>
+              </div>
+              <p class="text-gray-600 italic">
+                "Outstanding hospitality and attention to detail. The Lakan Room
+                was luxurious and the staff went above and beyond."
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Special Offers -->
+      <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="font-serif text-4xl font-bold text-gray-800 mb-4">
+              Exclusive Deals
+            </h2>
+            <p class="text-gray-600 text-lg">
+              Limited-time offers you won't want to miss
+            </p>
+          </div>
+          <div class="grid md:grid-cols-3 gap-8">
+            <!-- Offer 1 -->
+            <div
+              class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-8 border border-green-200 card-hover relative overflow-hidden"
+            >
+              <div
+                class="absolute top-0 right-0 bg-green-500 text-white px-4 py-2 rounded-bl-xl font-semibold text-sm"
+              >
+                Save 25%
+              </div>
+              <div
+                class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mb-4"
+              >
+                <svg
+                  class="w-8 h-8 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M10 2L3 7v11a1 1 0 001 1h3a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1h3a1 1 0 001-1V7l-7-5z"
+                  />
+                </svg>
+              </div>
+              <h3 class="font-serif text-xl font-semibold mb-3">
+                Stay 3 Nights, Get 1 Free
+              </h3>
+              <p class="text-gray-600 mb-4">
+                Perfect for extended getaways. Book 3 consecutive nights and
+                enjoy the 4th night completely free!
+              </p>
+              <ul class="text-sm text-gray-600 mb-6 space-y-1">
+                <li>✓ Valid for all room types</li>
+                <li>✓ Includes daily breakfast</li>
+                <li>✓ Free WiFi & amenities</li>
+              </ul>
+              <button
+                class="w-full bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition duration-300"
+              >
+                Book Now
+              </button>
+            </div>
+
+            <!-- Offer 2 -->
+            <div
+              class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-8 border border-purple-200 card-hover relative overflow-hidden"
+            >
+              <div
+                class="absolute top-0 right-0 bg-purple-500 text-white px-4 py-2 rounded-bl-xl font-semibold text-sm"
+              >
+                Premium
+              </div>
+              <div
+                class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mb-4"
+              >
+                <svg
+                  class="w-8 h-8 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                  />
+                </svg>
+              </div>
+              <h3 class="font-serif text-xl font-semibold mb-3">
+                Spa + Room Package
+              </h3>
+              <p class="text-gray-600 mb-4">
+                Ultimate relaxation package with luxury accommodation and
+                premium spa treatments.
+              </p>
+              <ul class="text-sm text-gray-600 mb-6 space-y-1">
+                <li>✓ 2 nights in Lakan Room</li>
+                <li>✓ 90-min couples massage</li>
+                <li>✓ Spa access & facilities</li>
+              </ul>
+              <button
+                class="w-full bg-purple-600 text-white py-3 rounded-lg font-semibold hover:bg-purple-700 transition duration-300"
+              >
+                Book Now
+              </button>
+            </div>
+
+            <!-- Offer 3 -->
+            <div
+              class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-xl p-8 border border-blue-200 card-hover relative overflow-hidden"
+            >
+              <div
+                class="absolute top-0 right-0 bg-blue-500 text-white px-4 py-2 rounded-bl-xl font-semibold text-sm"
+              >
+                Family Fun
+              </div>
+              <div
+                class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mb-4"
+              >
+                <svg
+                  class="w-8 h-8 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"
+                  />
+                </svg>
+              </div>
+              <h3 class="font-serif text-xl font-semibold mb-3">
+                Family Weekend Promo
+              </h3>
+              <p class="text-gray-600 mb-4">
+                Special weekend rates for families with kids activities and
+                meals included.
+              </p>
+              <ul class="text-sm text-gray-600 mb-6 space-y-1">
+                <li>✓ Family room for 4</li>
+                <li>✓ Kids eat free program</li>
+                <li>✓ Pool & beach activities</li>
+              </ul>
+              <button
+                class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-300"
+              >
+                Book Now
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How to Get Here -->
+      <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="font-serif text-4xl font-bold text-gray-800 mb-4">
+              How to Get Here
+            </h2>
+            <p class="text-gray-600 text-lg">
+              Your journey to paradise starts here
+            </p>
+          </div>
+          <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <!-- Map -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3859.1234567890!2d121.0123456!3d14.5678901!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sParadise%20Resort%20%26%20Spa!5e0!3m2!1sen!2sph!4v1234567890"
+                width="100%"
+                height="400"
+                style="border: 0"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                class="w-full h-96"
+              >
+              </iframe>
+            </div>
+
+            <!-- Location Info -->
+            <div>
+              <div class="bg-white rounded-xl p-8 shadow-lg">
+                <h3 class="font-serif text-2xl font-semibold mb-6">
+                  Getting to Paradise Resort
+                </h3>
+
+                <div class="space-y-6">
+                  <div class="flex items-start">
+                    <div
+                      class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0"
+                    >
+                      <svg
+                        class="w-6 h-6 text-blue-600"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
+                          clip-rule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <div>
+                      <h4 class="font-semibold text-lg mb-2">Travel Time</h4>
+                      <p class="text-gray-600">
+                        Just 2 hours from the city center via scenic coastal
+                        highway
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-start">
+                    <div
+                      class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0"
+                    >
+                      <svg
+                        class="w-6 h-6 text-green-600"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          d="M8 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM15 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"
+                        />
+                        <path
+                          d="M3 4a1 1 0 00-1 1v10a1 1 0 001 1h1.05a2.5 2.5 0 014.9 0H10a1 1 0 001-1V5a1 1 0 00-1-1H3zM14 7a1 1 0 00-1 1v6.05A2.5 2.5 0 0115.95 16H17a1 1 0 001-1V8a1 1 0 00-1-1h-3z"
+                        />
+                      </svg>
+                    </div>
+                    <div>
+                      <h4 class="font-semibold text-lg mb-2">
+                        Shuttle Service
+                      </h4>
+                      <p class="text-gray-600">
+                        Complimentary shuttle service available from major
+                        airports and city centers
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-start">
+                    <div
+                      class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0"
+                    >
+                      <svg
+                        class="w-6 h-6 text-purple-600"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                          clip-rule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <div>
+                      <h4 class="font-semibold text-lg mb-2">Address</h4>
+                      <p class="text-gray-600">
+                        123 Paradise Beach Drive<br />Tropical Island,
+                        Philippines 12345
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-8 p-4 bg-blue-50 rounded-lg">
+                  <p class="text-blue-800 font-medium text-center">
+                    🚌 We offer shuttle services too! Contact us for pickup
+                    arrangements.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Preview -->
+      <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="font-serif text-4xl font-bold text-gray-800 mb-4">
+              Why Choose Paradise Resort?
+            </h2>
+            <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+              Experience unparalleled luxury and comfort in our world-class
+              resort
+            </p>
+          </div>
+          <div class="grid md:grid-cols-3 gap-8">
+            <div class="text-center card-hover bg-gray-50 p-8 rounded-xl">
+              <div
+                class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4"
+              >
+                <svg
+                  class="w-8 h-8 text-blue-600"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <h3 class="font-serif text-xl font-semibold mb-2">
+                Luxury Accommodations
+              </h3>
+              <p class="text-gray-600">
+                Premium rooms and villas with ocean views
+              </p>
+            </div>
+            <div class="text-center card-hover bg-gray-50 p-8 rounded-xl">
+              <div
+                class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4"
+              >
+                <svg
+                  class="w-8 h-8 text-green-600"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"
+                  />
+                </svg>
+              </div>
+              <h3 class="font-serif text-xl font-semibold mb-2">
+                World-Class Spa
+              </h3>
+              <p class="text-gray-600">
+                Rejuvenate with our premium spa treatments
+              </p>
+            </div>
+            <div class="text-center card-hover bg-gray-50 p-8 rounded-xl">
+              <div
+                class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4"
+              >
+                <svg
+                  class="w-8 h-8 text-purple-600"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"
+                  />
+                </svg>
+              </div>
+              <h3 class="font-serif text-xl font-semibold mb-2">
+                Exceptional Service
+              </h3>
+              <p class="text-gray-600">
+                24/7 concierge and personalized attention
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- About Tab -->
+    <div id="about" class="tab-content pt-20">
+      <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 class="font-serif text-4xl font-bold text-gray-800 mb-6">
+                About Paradise Resort
+              </h2>
+              <p class="text-gray-600 text-lg mb-6">
+                Nestled on pristine white sand beaches, Paradise Resort & Spa
+                offers an unparalleled luxury experience. Since 1985, we've been
+                creating unforgettable memories for guests from around the
+                world.
+              </p>
+              <p class="text-gray-600 text-lg mb-6">
+                Our resort features 200 elegantly appointed rooms and suites,
+                world-class dining, a championship golf course, and a
+                award-winning spa. Every detail has been carefully crafted to
+                ensure your stay exceeds expectations.
+              </p>
+              <div class="grid grid-cols-2 gap-6 mt-8">
+                <div class="text-center">
+                  <div class="text-3xl font-bold text-blue-600 mb-2">
+                    <span class="counter" data-target="200">0</span>+
+                  </div>
+                  <div class="text-gray-600">Luxury Rooms</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-3xl font-bold text-blue-600 mb-2">
+                    <span class="counter" data-target="5">0</span>
+                  </div>
+                  <div class="text-gray-600">Restaurants</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-3xl font-bold text-blue-600 mb-2">
+                    <span class="counter" data-target="15">0</span>
+                  </div>
+                  <div class="text-gray-600">Activities</div>
+                </div>
+                <div class="text-center">
+                  <div class="text-3xl font-bold text-blue-600 mb-2">
+                    <span class="counter" data-target="24">0</span>/7
+                  </div>
+                  <div class="text-gray-600">Concierge</div>
+                </div>
+              </div>
+            </div>
+            <div class="relative">
+              <img
+                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2073&q=80"
+                alt="Paradise Beach Resort - Stunning tropical beach with crystal clear waters"
+                class="w-full h-auto rounded-xl shadow-lg object-cover"
+              />
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-xl"
+              ></div>
+              <div class="absolute bottom-4 left-4 text-white">
+                <p class="text-sm font-medium">
+                  Our pristine beachfront location
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Gallery Tab -->
+    <div id="gallery" class="tab-content pt-20">
+      <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="font-serif text-4xl font-bold text-gray-800 mb-4">
+              Resort Gallery
+            </h2>
+            <p class="text-gray-600 text-lg">
+              Discover the beauty of Paradise Resort
+            </p>
+          </div>
+
+          <!-- Gallery Tabs -->
+          <div class="flex justify-center mb-12">
+            <div class="bg-white rounded-full p-2 shadow-lg">
+              <button
+                class="gallery-tab-btn active px-6 py-2 rounded-full font-medium transition duration-300"
+                onclick="showGalleryTab('rooms')"
+              >
+                Rooms
+              </button>
+              <button
+                class="gallery-tab-btn px-6 py-2 rounded-full font-medium transition duration-300"
+                onclick="showGalleryTab('cottages')"
+              >
+                Cottages
+              </button>
+              <button
+                class="gallery-tab-btn px-6 py-2 rounded-full font-medium transition duration-300"
+                onclick="showGalleryTab('villas')"
+              >
+                Villas
+              </button>
+              <button
+                class="gallery-tab-btn px-6 py-2 rounded-full font-medium transition duration-300"
+                onclick="showGalleryTab('amenities')"
+              >
+                Amenities
+              </button>
+              <button
+                class="gallery-tab-btn px-6 py-2 rounded-full font-medium transition duration-300"
+                onclick="showGalleryTab('dining')"
+              >
+                Dining
+              </button>
+              <button
+                class="gallery-tab-btn px-6 py-2 rounded-full font-medium transition duration-300"
+                onclick="showGalleryTab('activities')"
+              >
+                Activities
+              </button>
+            </div>
+          </div>
+
+          <!-- Rooms Gallery -->
+          <div id="rooms-gallery" class="gallery-tab-content active">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <!-- Sinta Room -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('sinta')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Sinta Room - Romantic couple's retreat"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Sinta Room
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Romantic couple's retreat with double bed
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Perfect for 2 guests</span
+                    >
+                    <span class="text-lg font-bold text-gray-800"
+                      >₱2,500/night</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Lakan Room -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('lakan')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Lakan Room - Executive couple's suite"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Lakan Room
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Executive couple's suite with premium amenities
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Perfect for 2 guests</span
+                    >
+                    <span class="text-lg font-bold text-gray-800"
+                      >₱3,200/night</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dalisay Room -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('dalisay')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80"
+                  alt="Dalisay Room - Queen bed for 3 guests"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Dalisay Room
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Spacious room with queen bed for small families
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Perfect for 3 guests</span
+                    >
+                    <span class="text-lg font-bold text-gray-800"
+                      >₱4,000/night</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Amihan Room -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('amihan')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1595576508898-0ad5c879a061?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2087&q=80"
+                  alt="Amihan Room - Twin double beds for families"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Amihan Room
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Twin double beds perfect for families
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Perfect for 4 guests</span
+                    >
+                    <span class="text-lg font-bold text-gray-800"
+                      >₱5,500/night</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hiraya Quad -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('hiraya')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2058&q=80"
+                  alt="Hiraya Quad - Two-story family room"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Hiraya Quad
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Two-story family room with 4 beds
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Perfect for 6 guests</span
+                    >
+                    <span class="text-lg font-bold text-gray-800"
+                      >₱7,800/night</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Diwa Suite -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('diwa')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Diwa Suite - Luxury two-story suite with terrace"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Diwa Suite
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Luxury two-story suite with terrace
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Perfect for 10 guests</span
+                    >
+                    <span class="text-lg font-bold text-gray-800"
+                      >₱12,000/night</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cottages Gallery -->
+          <div
+            id="cottages-gallery"
+            class="gallery-tab-content"
+            style="display: none"
+          >
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('bamboo')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1520637836862-4d197d17c90a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80"
+                  alt="Bamboo Cottage - Traditional Filipino cottage"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Bamboo Cottage
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Traditional Filipino cottage with modern amenities
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Perfect for 4-6 guests</span
+                    >
+                    <span class="text-lg font-bold text-gray-800"
+                      >₱3,500/night</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('garden')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Garden Cottage - Cozy cottage in tropical gardens"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Garden Cottage
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Cozy cottage surrounded by tropical gardens
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Perfect for 2-4 guests</span
+                    >
+                    <span class="text-lg font-bold text-gray-800"
+                      >₱2,800/night</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('beachfront')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Beachfront Cottage - Direct beach access cottage"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Beachfront Cottage
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Direct beach access with stunning ocean views
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Perfect for 4-8 guests</span
+                    >
+                    <span class="text-lg font-bold text-gray-800"
+                      >₱5,200/night</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Villas Gallery -->
+          <div
+            id="villas-gallery"
+            class="gallery-tab-content"
+            style="display: none"
+          >
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <!-- Beachfront Villa -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('beachfront-villa')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Beachfront Villa - Luxury villa with ocean access"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Beachfront Villa
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Luxury villa with direct beach access and private pool
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Perfect for 8-10 guests</span
+                    >
+                    <span class="text-lg font-bold text-gray-800"
+                      >₱18,000/night</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pool Villa -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('pool-villa')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Pool Villa - Private villa with infinity pool"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Pool Villa
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Exclusive villa with private infinity pool and garden
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Perfect for 6-8 guests</span
+                    >
+                    <span class="text-lg font-bold text-gray-800"
+                      >₱15,000/night</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Garden Villa -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('garden-villa')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1590490360182-c33d57733427?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80"
+                  alt="Garden Villa - Peaceful villa in tropical gardens"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Garden Villa
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Serene villa surrounded by lush tropical gardens
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Perfect for 4-6 guests</span
+                    >
+                    <span class="text-lg font-bold text-gray-800"
+                      >₱12,500/night</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Presidential Villa -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('presidential-villa')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Presidential Villa - Ultimate luxury villa experience"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Presidential Villa
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Ultimate luxury with private beach, pool, and butler service
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Perfect for 12+ guests</span
+                    >
+                    <span class="text-lg font-bold text-gray-800"
+                      >₱25,000/night</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sunset Villa -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('sunset-villa')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80"
+                  alt="Sunset Villa - Perfect for romantic getaways"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Sunset Villa
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Romantic villa with panoramic sunset views and jacuzzi
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Perfect for 2-4 guests</span
+                    >
+                    <span class="text-lg font-bold text-gray-800"
+                      >₱14,000/night</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Family Villa -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('family-villa')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Family Villa - Spacious villa for large families"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Family Villa
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Spacious villa with multiple bedrooms and family amenities
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Perfect for 8-12 guests</span
+                    >
+                    <span class="text-lg font-bold text-gray-800"
+                      >₱16,500/night</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Amenities Gallery -->
+          <div
+            id="amenities-gallery"
+            class="gallery-tab-content"
+            style="display: none"
+          >
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <!-- Infinity Pool -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('infinity-pool')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2075&q=80"
+                  alt="Infinity Pool overlooking the ocean"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Infinity Pool
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Stunning infinity pool with panoramic ocean views
+                  </p>
+                  <div class="flex items-center text-sm text-blue-600">
+                    <span>Open 6:00 AM - 10:00 PM</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Luxury Spa -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('paradise-spa')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Luxury spa treatment room"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Paradise Spa
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Award-winning spa with premium treatments and therapies
+                  </p>
+                  <div class="flex items-center text-sm text-blue-600">
+                    <span>Open 9:00 AM - 9:00 PM</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Fitness Center -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('fitness-center')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Modern fitness center with equipment"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Fitness Center
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    State-of-the-art equipment and personal training services
+                  </p>
+                  <div class="flex items-center text-sm text-blue-600">
+                    <span>Open 24/7</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tennis Court -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('tennis-court')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80"
+                  alt="Professional tennis court"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Tennis Court
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Professional tennis court with equipment rental available
+                  </p>
+                  <div class="flex items-center text-sm text-blue-600">
+                    <span>Open 6:00 AM - 8:00 PM</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Kids Club -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('kids-club')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Colorful kids club play area"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Kids Club
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Supervised activities and entertainment for children
+                  </p>
+                  <div class="flex items-center text-sm text-blue-600">
+                    <span>Open 9:00 AM - 6:00 PM</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Business Center -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('business-center')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80"
+                  alt="Modern business center"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Business Center
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Meeting rooms and business services for corporate guests
+                  </p>
+                  <div class="flex items-center text-sm text-blue-600">
+                    <span>Open 24/7</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Beach Bar -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('beach-bar')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1544148103-0773bf10d330?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Beachfront bar with tropical drinks"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Beach Bar
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Tropical cocktails and refreshments right on the beach
+                  </p>
+                  <div class="flex items-center text-sm text-blue-600">
+                    <span>Open 11:00 AM - 11:00 PM</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Library -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('library-lounge')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2086&q=80"
+                  alt="Quiet library reading area"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Library Lounge
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Quiet reading area with books, magazines, and comfortable
+                    seating
+                  </p>
+                  <div class="flex items-center text-sm text-blue-600">
+                    <span>Open 24/7</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Game Room -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('game-room')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1511512578047-dfb367046420?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80"
+                  alt="Game room with pool table"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Game Room
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Pool table, arcade games, and entertainment for all ages
+                  </p>
+                  <div class="flex items-center text-sm text-blue-600">
+                    <span>Open 10:00 AM - 12:00 AM</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dining Gallery -->
+          <div
+            id="dining-gallery"
+            class="gallery-tab-content"
+            style="display: none"
+          >
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <!-- Ocean Breeze Restaurant -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('ocean-breeze-restaurant')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Ocean Breeze Restaurant fine dining"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Ocean Breeze Restaurant
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Fine dining with panoramic ocean views and international
+                    cuisine
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Fine Dining</span
+                    >
+                    <span class="text-sm text-gray-500"
+                      >6:00 PM - 11:00 PM</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Poolside Grill -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('poolside-grill')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80"
+                  alt="Poolside Grill casual dining"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Poolside Grill
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Casual dining by the pool with fresh seafood and grilled
+                    specialties
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Casual Dining</span
+                    >
+                    <span class="text-sm text-gray-500"
+                      >11:00 AM - 10:00 PM</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sunset Lounge -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('sunset-lounge')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1544148103-0773bf10d330?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Sunset Lounge rooftop bar"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Sunset Lounge
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Rooftop bar with craft cocktails and stunning sunset views
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Bar & Lounge</span
+                    >
+                    <span class="text-sm text-gray-500">5:00 PM - 2:00 AM</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Café Paradise -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('cafe-paradise')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2047&q=80"
+                  alt="Café Paradise coffee and pastries"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Café Paradise
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    All-day café serving fresh pastries, gourmet coffee, and
+                    healthy options
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium">Café</span>
+                    <span class="text-sm text-gray-500">6:00 AM - 6:00 PM</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tiki Beach Bar -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('tiki-beach-bar')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1571115764595-644a1f56a55c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Tiki Beach Bar tropical atmosphere"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Tiki Beach Bar
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Tropical beach bar with signature cocktails and light snacks
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Beach Bar</span
+                    >
+                    <span class="text-sm text-gray-500"
+                      >10:00 AM - 12:00 AM</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Spice Garden -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('spice-garden')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80"
+                  alt="Spice Garden Asian cuisine"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Spice Garden
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Authentic Asian cuisine with fresh local ingredients and
+                    spices
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Asian Cuisine</span
+                    >
+                    <span class="text-sm text-gray-500"
+                      >6:00 PM - 10:30 PM</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Room Service -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('in-room-dining')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Room service dining experience"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    In-Room Dining
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    24-hour room service with extensive menu from all
+                    restaurants
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Room Service</span
+                    >
+                    <span class="text-sm text-gray-500">24/7 Available</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Wine Cellar -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('wine-cellar')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Wine cellar and tasting room"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Wine Cellar
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Premium wine collection with private tasting experiences
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Wine Tasting</span
+                    >
+                    <span class="text-sm text-gray-500">By Appointment</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- BBQ Pavilion -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('bbq-pavilion')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2075&q=80"
+                  alt="BBQ Pavilion outdoor dining"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    BBQ Pavilion
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Outdoor barbecue dining with grilled meats and seafood
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >BBQ & Grill</span
+                    >
+                    <span class="text-sm text-gray-500">5:00 PM - 9:00 PM</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Activities Gallery -->
+          <div
+            id="activities-gallery"
+            class="gallery-tab-content"
+            style="display: none"
+          >
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <!-- Water Sports -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('water-sports')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Water sports activities"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Water Sports
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Kayaking, snorkeling, jet skiing, and paddleboarding
+                    adventures
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Complimentary</span
+                    >
+                    <span class="text-sm text-gray-500">8:00 AM - 6:00 PM</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Golf Course -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('golf-course')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1535131749006-b7f58c99034b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Championship golf course"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Golf Course
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    18-hole championship golf course with pro shop and lessons
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Premium</span
+                    >
+                    <span class="text-sm text-gray-500">6:00 AM - 7:00 PM</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Beach Yoga -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('beach-yoga')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1506629905607-d9b1b2e3d3b1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Beach yoga sessions"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Beach Yoga
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Morning yoga sessions on the beach with meditation and
+                    wellness
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Complimentary</span
+                    >
+                    <span class="text-sm text-gray-500">6:30 AM & 6:00 PM</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Scuba Diving -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('scuba-diving')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80"
+                  alt="Scuba diving adventures"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Scuba Diving
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Explore coral reefs with certified dive instructors and
+                    equipment
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Premium</span
+                    >
+                    <span class="text-sm text-gray-500">9:00 AM & 2:00 PM</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Cultural Tours -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('cultural-tours')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Local cultural tours"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Cultural Tours
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Local island tours and authentic cultural experiences with
+                    guides
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Guided Tours</span
+                    >
+                    <span class="text-sm text-gray-500">9:00 AM & 2:00 PM</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Evening Entertainment -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('evening-entertainment')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Evening entertainment shows"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Evening Entertainment
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Live music, dance shows, and themed parties every night
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Nightly Shows</span
+                    >
+                    <span class="text-sm text-gray-500"
+                      >8:00 PM - 11:00 PM</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Fishing Excursions -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('fishing-excursions')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1544551763-77ef2d0cfc6c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Deep sea fishing"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Fishing Excursions
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Deep sea fishing trips with experienced captains and
+                    equipment
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Premium</span
+                    >
+                    <span class="text-sm text-gray-500">6:00 AM & 1:00 PM</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Spa Treatments -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('spa-treatments')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Relaxing spa treatments"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Spa Treatments
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Rejuvenating massages, facials, and wellness treatments
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Premium</span
+                    >
+                    <span class="text-sm text-gray-500">9:00 AM - 9:00 PM</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Cooking Classes -->
+              <div
+                class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg cursor-pointer"
+                onclick="openRoomModal('cooking-classes')"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80"
+                  alt="Cooking classes with chef"
+                  class="w-full h-48 object-cover"
+                />
+                <div class="p-6">
+                  <h3 class="font-serif text-xl font-semibold mb-2">
+                    Cooking Classes
+                  </h3>
+                  <p class="text-gray-600 mb-3">
+                    Learn local cuisine with our executive chefs in hands-on
+                    classes
+                  </p>
+                  <div class="flex justify-between items-center">
+                    <span class="text-sm text-blue-600 font-medium"
+                      >Interactive</span
+                    >
+                    <span class="text-sm text-gray-500"
+                      >10:00 AM & 4:00 PM</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Amenities Tab -->
+    <div id="amenities" class="tab-content pt-20">
+      <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="font-serif text-4xl font-bold text-gray-800 mb-4">
+              Resort Amenities
+            </h2>
+            <p class="text-gray-600 text-lg">
+              Everything you need for the perfect getaway
+            </p>
+          </div>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div
+              class="card-hover bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-xl"
+            >
+              <div
+                class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center mb-4"
+              >
+                <svg
+                  class="w-6 h-6 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"
+                  />
+                </svg>
+              </div>
+              <h3 class="font-semibold text-lg mb-2">Infinity Pool</h3>
+              <p class="text-gray-600">
+                Stunning infinity pool overlooking the ocean
+              </p>
+            </div>
+            <div
+              class="card-hover bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-xl"
+            >
+              <div
+                class="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center mb-4"
+              >
+                <svg
+                  class="w-6 h-6 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                  />
+                </svg>
+              </div>
+              <h3 class="font-semibold text-lg mb-2">Luxury Spa</h3>
+              <p class="text-gray-600">
+                Award-winning spa with premium treatments
+              </p>
+            </div>
+            <div
+              class="card-hover bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-xl"
+            >
+              <div
+                class="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center mb-4"
+              >
+                <svg
+                  class="w-6 h-6 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"
+                  />
+                </svg>
+              </div>
+              <h3 class="font-semibold text-lg mb-2">Fitness Center</h3>
+              <p class="text-gray-600">
+                State-of-the-art equipment and personal trainers
+              </p>
+            </div>
+            <div
+              class="card-hover bg-gradient-to-br from-yellow-50 to-yellow-100 p-6 rounded-xl"
+            >
+              <div
+                class="w-12 h-12 bg-yellow-500 rounded-lg flex items-center justify-center mb-4"
+              >
+                <svg
+                  class="w-6 h-6 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"
+                  />
+                </svg>
+              </div>
+              <h3 class="font-semibold text-lg mb-2">Kids Club</h3>
+              <p class="text-gray-600">
+                Supervised activities for children of all ages
+              </p>
+            </div>
+            <div
+              class="card-hover bg-gradient-to-br from-red-50 to-red-100 p-6 rounded-xl"
+            >
+              <div
+                class="w-12 h-12 bg-red-500 rounded-lg flex items-center justify-center mb-4"
+              >
+                <svg
+                  class="w-6 h-6 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"
+                  />
+                </svg>
+              </div>
+              <h3 class="font-semibold text-lg mb-2">Tennis Court</h3>
+              <p class="text-gray-600">
+                Professional tennis court with equipment rental
+              </p>
+            </div>
+            <div
+              class="card-hover bg-gradient-to-br from-indigo-50 to-indigo-100 p-6 rounded-xl"
+            >
+              <div
+                class="w-12 h-12 bg-indigo-500 rounded-lg flex items-center justify-center mb-4"
+              >
+                <svg
+                  class="w-6 h-6 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <h3 class="font-semibold text-lg mb-2">Business Center</h3>
+              <p class="text-gray-600">Meeting rooms and business services</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Dining Tab -->
+    <div id="dining" class="tab-content pt-20">
+      <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="font-serif text-4xl font-bold text-gray-800 mb-4">
+              Dining Experiences
+            </h2>
+            <p class="text-gray-600 text-lg">
+              Culinary excellence from around the world
+            </p>
+          </div>
+          <div class="grid lg:grid-cols-2 gap-12">
+            <div
+              class="card-hover bg-white rounded-xl overflow-hidden shadow-lg"
+            >
+              <svg viewBox="0 0 400 200" class="w-full h-48">
+                <rect width="400" height="200" fill="#FFF8DC" />
+                <rect
+                  x="50"
+                  y="50"
+                  width="300"
+                  height="100"
+                  fill="#8B4513"
+                  rx="10"
+                />
+                <rect
+                  x="70"
+                  y="70"
+                  width="260"
+                  height="60"
+                  fill="#FFF"
+                  rx="5"
+                />
+                <circle cx="120" cy="100" r="15" fill="#FFD700" />
+                <circle cx="160" cy="100" r="15" fill="#FF6347" />
+                <circle cx="200" cy="100" r="15" fill="#32CD32" />
+                <circle cx="240" cy="100" r="15" fill="#FF69B4" />
+                <circle cx="280" cy="100" r="15" fill="#87CEEB" />
+                <text
+                  x="200"
+                  y="180"
+                  text-anchor="middle"
+                  fill="#666"
+                  font-size="14"
+                >
+                  Ocean Breeze Restaurant
+                </text>
+              </svg>
+              <div class="p-6">
+                <h3 class="font-serif text-xl font-semibold mb-2">
+                  Ocean Breeze Restaurant
+                </h3>
+                <p class="text-gray-600 mb-4">
+                  Fine dining with panoramic ocean views. International cuisine
+                  crafted by award-winning chefs.
+                </p>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-500"
+                    >Open: 6:00 PM - 11:00 PM</span
+                  >
+                  <span
+                    class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm"
+                    >Fine Dining</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div
+              class="card-hover bg-white rounded-xl overflow-hidden shadow-lg"
+            >
+              <svg viewBox="0 0 400 200" class="w-full h-48">
+                <rect width="400" height="200" fill="#E6F3FF" />
+                <rect
+                  x="30"
+                  y="60"
+                  width="340"
+                  height="80"
+                  fill="#4A90E2"
+                  rx="10"
+                />
+                <rect
+                  x="50"
+                  y="80"
+                  width="300"
+                  height="40"
+                  fill="#FFF"
+                  rx="5"
+                />
+                <rect x="70" y="90" width="40" height="20" fill="#FF6347" />
+                <rect x="130" y="90" width="40" height="20" fill="#32CD32" />
+                <rect x="190" y="90" width="40" height="20" fill="#FFD700" />
+                <rect x="250" y="90" width="40" height="20" fill="#FF69B4" />
+                <rect x="310" y="90" width="40" height="20" fill="#87CEEB" />
+                <text
+                  x="200"
+                  y="180"
+                  text-anchor="middle"
+                  fill="#666"
+                  font-size="14"
+                >
+                  Poolside Grill
+                </text>
+              </svg>
+              <div class="p-6">
+                <h3 class="font-serif text-xl font-semibold mb-2">
+                  Poolside Grill
+                </h3>
+                <p class="text-gray-600 mb-4">
+                  Casual dining by the pool. Fresh seafood, grilled specialties,
+                  and tropical cocktails.
+                </p>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-500"
+                    >Open: 11:00 AM - 10:00 PM</span
+                  >
+                  <span
+                    class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm"
+                    >Casual</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div
+              class="card-hover bg-white rounded-xl overflow-hidden shadow-lg"
+            >
+              <svg viewBox="0 0 400 200" class="w-full h-48">
+                <rect width="400" height="200" fill="#F0F8FF" />
+                <circle cx="200" cy="100" r="60" fill="#8B4513" />
+                <circle cx="200" cy="100" r="40" fill="#FFF" />
+                <rect x="180" y="80" width="40" height="40" fill="#FF6347" />
+                <circle cx="170" cy="70" r="8" fill="#32CD32" />
+                <circle cx="230" cy="70" r="8" fill="#FFD700" />
+                <circle cx="170" cy="130" r="8" fill="#FF69B4" />
+                <circle cx="230" cy="130" r="8" fill="#87CEEB" />
+                <text
+                  x="200"
+                  y="180"
+                  text-anchor="middle"
+                  fill="#666"
+                  font-size="14"
+                >
+                  Sunset Lounge
+                </text>
+              </svg>
+              <div class="p-6">
+                <h3 class="font-serif text-xl font-semibold mb-2">
+                  Sunset Lounge
+                </h3>
+                <p class="text-gray-600 mb-4">
+                  Rooftop bar with craft cocktails and light bites. Perfect for
+                  watching the sunset.
+                </p>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-500"
+                    >Open: 5:00 PM - 2:00 AM</span
+                  >
+                  <span
+                    class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm"
+                    >Bar & Lounge</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div
+              class="card-hover bg-white rounded-xl overflow-hidden shadow-lg"
+            >
+              <svg viewBox="0 0 400 200" class="w-full h-48">
+                <rect width="400" height="200" fill="#FFF5EE" />
+                <rect
+                  x="50"
+                  y="70"
+                  width="300"
+                  height="60"
+                  fill="#D2691E"
+                  rx="30"
+                />
+                <rect
+                  x="70"
+                  y="90"
+                  width="260"
+                  height="20"
+                  fill="#FFF"
+                  rx="10"
+                />
+                <circle cx="120" cy="100" r="8" fill="#FF6347" />
+                <circle cx="150" cy="100" r="8" fill="#32CD32" />
+                <circle cx="180" cy="100" r="8" fill="#FFD700" />
+                <circle cx="210" cy="100" r="8" fill="#FF69B4" />
+                <circle cx="240" cy="100" r="8" fill="#87CEEB" />
+                <circle cx="270" cy="100" r="8" fill="#DDA0DD" />
+                <text
+                  x="200"
+                  y="180"
+                  text-anchor="middle"
+                  fill="#666"
+                  font-size="14"
+                >
+                  Café Paradise
+                </text>
+              </svg>
+              <div class="p-6">
+                <h3 class="font-serif text-xl font-semibold mb-2">
+                  Café Paradise
+                </h3>
+                <p class="text-gray-600 mb-4">
+                  All-day café serving fresh pastries, gourmet coffee, and
+                  healthy breakfast options.
+                </p>
+                <div class="flex justify-between items-center">
+                  <span class="text-sm text-gray-500"
+                    >Open: 6:00 AM - 6:00 PM</span
+                  >
+                  <span
+                    class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm"
+                    >Café</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Activities Tab -->
+    <div id="activities" class="tab-content pt-20">
+      <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="font-serif text-4xl font-bold text-gray-800 mb-4">
+              Resort Activities
+            </h2>
+            <p class="text-gray-600 text-lg">
+              Adventure and relaxation for every guest
+            </p>
+          </div>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div
+              class="card-hover bg-gradient-to-br from-blue-50 to-cyan-50 p-6 rounded-xl border border-blue-100"
+            >
+              <div
+                class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mb-4 mx-auto"
+              >
+                <svg
+                  class="w-8 h-8 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"
+                  />
+                </svg>
+              </div>
+              <h3 class="font-semibold text-lg mb-2 text-center">
+                Water Sports
+              </h3>
+              <p class="text-gray-600 text-center mb-4">
+                Kayaking, snorkeling, jet skiing, and paddleboarding
+              </p>
+              <div class="text-center">
+                <span
+                  class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm"
+                  >Complimentary</span
+                >
+              </div>
+            </div>
+            <div
+              class="card-hover bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-xl border border-green-100"
+            >
+              <div
+                class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mb-4 mx-auto"
+              >
+                <svg
+                  class="w-8 h-8 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                  />
+                </svg>
+              </div>
+              <h3 class="font-semibold text-lg mb-2 text-center">
+                Golf Course
+              </h3>
+              <p class="text-gray-600 text-center mb-4">
+                18-hole championship golf course with pro shop
+              </p>
+              <div class="text-center">
+                <span
+                  class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm"
+                  >Premium</span
+                >
+              </div>
+            </div>
+            <div
+              class="card-hover bg-gradient-to-br from-purple-50 to-violet-50 p-6 rounded-xl border border-purple-100"
+            >
+              <div
+                class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mb-4 mx-auto"
+              >
+                <svg
+                  class="w-8 h-8 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"
+                  />
+                </svg>
+              </div>
+              <h3 class="font-semibold text-lg mb-2 text-center">
+                Yoga Classes
+              </h3>
+              <p class="text-gray-600 text-center mb-4">
+                Beach yoga, meditation, and wellness sessions
+              </p>
+              <div class="text-center">
+                <span
+                  class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm"
+                  >Complimentary</span
+                >
+              </div>
+            </div>
+            <div
+              class="card-hover bg-gradient-to-br from-orange-50 to-red-50 p-6 rounded-xl border border-orange-100"
+            >
+              <div
+                class="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center mb-4 mx-auto"
+              >
+                <svg
+                  class="w-8 h-8 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"
+                  />
+                </svg>
+              </div>
+              <h3 class="font-semibold text-lg mb-2 text-center">
+                Scuba Diving
+              </h3>
+              <p class="text-gray-600 text-center mb-4">
+                Explore coral reefs with certified dive instructors
+              </p>
+              <div class="text-center">
+                <span
+                  class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm"
+                  >Premium</span
+                >
+              </div>
+            </div>
+            <div
+              class="card-hover bg-gradient-to-br from-pink-50 to-rose-50 p-6 rounded-xl border border-pink-100"
+            >
+              <div
+                class="w-16 h-16 bg-pink-500 rounded-full flex items-center justify-center mb-4 mx-auto"
+              >
+                <svg
+                  class="w-8 h-8 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <h3 class="font-semibold text-lg mb-2 text-center">
+                Cultural Tours
+              </h3>
+              <p class="text-gray-600 text-center mb-4">
+                Local island tours and cultural experiences
+              </p>
+              <div class="text-center">
+                <span
+                  class="bg-pink-100 text-pink-800 px-3 py-1 rounded-full text-sm"
+                  >Guided</span
+                >
+              </div>
+            </div>
+            <div
+              class="card-hover bg-gradient-to-br from-indigo-50 to-blue-50 p-6 rounded-xl border border-indigo-100"
+            >
+              <div
+                class="w-16 h-16 bg-indigo-500 rounded-full flex items-center justify-center mb-4 mx-auto"
+              >
+                <svg
+                  class="w-8 h-8 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"
+                  />
+                </svg>
+              </div>
+              <h3 class="font-semibold text-lg mb-2 text-center">
+                Evening Entertainment
+              </h3>
+              <p class="text-gray-600 text-center mb-4">
+                Live music, dance shows, and themed parties
+              </p>
+              <div class="text-center">
+                <span
+                  class="bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm"
+                  >Nightly</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Prices Tab -->
+    <div id="prices" class="tab-content pt-20">
+      <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="font-serif text-4xl font-bold text-gray-800 mb-4">
+              Room Rates & Packages
+            </h2>
+            <p class="text-gray-600 text-lg">
+              Luxury accommodations at competitive prices
+            </p>
+          </div>
+
+          <!-- Special Promo Banner -->
+          <div
+            class="bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl p-8 mb-12 text-center"
+          >
+            <h3 class="font-serif text-2xl font-bold mb-2">
+              🌟 Early Bird Special 🌟
+            </h3>
+            <p class="text-lg mb-4">
+              Book 60 days in advance and save 25% on all room types!
+            </p>
+            <p class="text-sm opacity-90">
+              Valid for stays through December 2024. Cannot be combined with
+              other offers.
+            </p>
+          </div>
+
+          <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Deluxe Room -->
+            <div
+              class="card-hover bg-white rounded-xl shadow-lg overflow-hidden"
+            >
+              <div
+                class="bg-gradient-to-r from-blue-500 to-blue-600 text-white p-6"
+              >
+                <h3 class="font-serif text-xl font-semibold mb-2">
+                  Deluxe Ocean View
+                </h3>
+                <p class="opacity-90">Elegant room with stunning ocean views</p>
+              </div>
+              <div class="p-6">
+                <div class="mb-6">
+                  <div class="flex justify-between items-center mb-2">
+                    <span class="text-gray-600">Weekdays (Sun-Thu)</span>
+                    <span class="font-semibold text-lg">$299/night</span>
+                  </div>
+                  <div class="flex justify-between items-center mb-2">
+                    <span class="text-gray-600">Weekends (Fri-Sat)</span>
+                    <span class="font-semibold text-lg">$399/night</span>
+                  </div>
+                  <div class="flex justify-between items-center mb-4">
+                    <span class="text-gray-600">Peak Season</span>
+                    <span class="font-semibold text-lg">$499/night</span>
+                  </div>
+                  <div class="border-t pt-4">
+                    <div
+                      class="flex justify-between items-center text-green-600"
+                    >
+                      <span class="font-medium">Early Bird (25% off)</span>
+                      <span class="font-bold">From $224/night</span>
+                    </div>
+                  </div>
+                </div>
+                <ul class="text-sm text-gray-600 mb-6 space-y-1">
+                  <li>✓ Ocean view balcony</li>
+                  <li>✓ King or twin beds</li>
+                  <li>✓ Complimentary WiFi</li>
+                  <li>✓ Mini bar included</li>
+                </ul>
+                <button
+                  class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-300"
+                >
+                  Book Now
+                </button>
+              </div>
+            </div>
+
+            <!-- Suite -->
+            <div
+              class="card-hover bg-white rounded-xl shadow-lg overflow-hidden border-2 border-purple-200"
+            >
+              <div
+                class="bg-gradient-to-r from-purple-500 to-purple-600 text-white p-6 relative"
+              >
+                <div
+                  class="absolute top-2 right-2 bg-yellow-400 text-purple-800 px-2 py-1 rounded-full text-xs font-bold"
+                >
+                  POPULAR
+                </div>
+                <h3 class="font-serif text-xl font-semibold mb-2">
+                  Presidential Suite
+                </h3>
+                <p class="opacity-90">
+                  Luxurious suite with separate living area
+                </p>
+              </div>
+              <div class="p-6">
+                <div class="mb-6">
+                  <div class="flex justify-between items-center mb-2">
+                    <span class="text-gray-600">Weekdays (Sun-Thu)</span>
+                    <span class="font-semibold text-lg">$599/night</span>
+                  </div>
+                  <div class="flex justify-between items-center mb-2">
+                    <span class="text-gray-600">Weekends (Fri-Sat)</span>
+                    <span class="font-semibold text-lg">$799/night</span>
+                  </div>
+                  <div class="flex justify-between items-center mb-4">
+                    <span class="text-gray-600">Peak Season</span>
+                    <span class="font-semibold text-lg">$999/night</span>
+                  </div>
+                  <div class="border-t pt-4">
+                    <div
+                      class="flex justify-between items-center text-green-600"
+                    >
+                      <span class="font-medium">Early Bird (25% off)</span>
+                      <span class="font-bold">From $449/night</span>
+                    </div>
+                  </div>
+                </div>
+                <ul class="text-sm text-gray-600 mb-6 space-y-1">
+                  <li>✓ Panoramic ocean views</li>
+                  <li>✓ Separate living room</li>
+                  <li>✓ Premium amenities</li>
+                  <li>✓ Butler service</li>
+                </ul>
+                <button
+                  class="w-full bg-purple-600 text-white py-3 rounded-lg font-semibold hover:bg-purple-700 transition duration-300"
+                >
+                  Book Now
+                </button>
+              </div>
+            </div>
+
+            <!-- Villa -->
+            <div
+              class="card-hover bg-white rounded-xl shadow-lg overflow-hidden"
+            >
+              <div
+                class="bg-gradient-to-r from-green-500 to-green-600 text-white p-6"
+              >
+                <h3 class="font-serif text-xl font-semibold mb-2">
+                  Beachfront Villa
+                </h3>
+                <p class="opacity-90">Private villa with direct beach access</p>
+              </div>
+              <div class="p-6">
+                <div class="mb-6">
+                  <div class="flex justify-between items-center mb-2">
+                    <span class="text-gray-600">Weekdays (Sun-Thu)</span>
+                    <span class="font-semibold text-lg">$899/night</span>
+                  </div>
+                  <div class="flex justify-between items-center mb-2">
+                    <span class="text-gray-600">Weekends (Fri-Sat)</span>
+                    <span class="font-semibold text-lg">$1,199/night</span>
+                  </div>
+                  <div class="flex justify-between items-center mb-4">
+                    <span class="text-gray-600">Peak Season</span>
+                    <span class="font-semibold text-lg">$1,499/night</span>
+                  </div>
+                  <div class="border-t pt-4">
+                    <div
+                      class="flex justify-between items-center text-green-600"
+                    >
+                      <span class="font-medium">Early Bird (25% off)</span>
+                      <span class="font-bold">From $674/night</span>
+                    </div>
+                  </div>
+                </div>
+                <ul class="text-sm text-gray-600 mb-6 space-y-1">
+                  <li>✓ Private beach access</li>
+                  <li>✓ Private pool</li>
+                  <li>✓ Full kitchen</li>
+                  <li>✓ Dedicated concierge</li>
+                </ul>
+                <button
+                  class="w-full bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition duration-300"
+                >
+                  Book Now
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Package Deals -->
+          <div class="mt-16">
+            <h3 class="font-serif text-2xl font-bold text-center mb-8">
+              Special Packages
+            </h3>
+            <div class="grid md:grid-cols-2 gap-8">
+              <div class="bg-white rounded-xl p-6 shadow-lg">
+                <h4 class="font-semibold text-lg mb-3">🍯 Honeymoon Package</h4>
+                <p class="text-gray-600 mb-4">
+                  3 nights in Presidential Suite with romantic amenities
+                </p>
+                <div class="flex justify-between items-center">
+                  <span class="text-2xl font-bold text-purple-600">$1,899</span>
+                  <span class="text-sm text-gray-500">per couple</span>
+                </div>
+              </div>
+              <div class="bg-white rounded-xl p-6 shadow-lg">
+                <h4 class="font-semibold text-lg mb-3">
+                  👨‍👩‍👧‍👦 Family Fun Package
+                </h4>
+                <p class="text-gray-600 mb-4">
+                  5 nights with kids activities and meals included
+                </p>
+                <div class="flex justify-between items-center">
+                  <span class="text-2xl font-bold text-blue-600">$2,499</span>
+                  <span class="text-sm text-gray-500">family of 4</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Contact Tab -->
+    <div id="contact" class="tab-content pt-20">
+      <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-16">
+            <h2 class="font-serif text-4xl font-bold text-gray-800 mb-4">
+              Contact Paradise Resort
+            </h2>
+            <p class="text-gray-600 text-lg">
+              We're here to help plan your perfect getaway
+            </p>
+          </div>
+          <div class="grid lg:grid-cols-2 gap-12">
+            <div>
+              <div class="bg-gray-50 rounded-xl p-8 mb-8">
+                <h3 class="font-serif text-xl font-semibold mb-6">
+                  Get in Touch
+                </h3>
+                <div class="space-y-4">
+                  <div class="flex items-center">
+                    <div
+                      class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-4"
+                    >
+                      <svg
+                        class="w-5 h-5 text-blue-600"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"
+                        />
+                        <path
+                          d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"
+                        />
+                      </svg>
+                    </div>
+                    <div>
+                      <p class="font-medium">Email</p>
+                      <p class="text-gray-600">
+                        reservations@paradiseresort.com
+                      </p>
+                    </div>
+                  </div>
+                  <div class="flex items-center">
+                    <div
+                      class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mr-4"
+                    >
+                      <svg
+                        class="w-5 h-5 text-green-600"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"
+                        />
+                      </svg>
+                    </div>
+                    <div>
+                      <p class="font-medium">Phone</p>
+                      <p class="text-gray-600">+1 (555) 123-PARADISE</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center">
+                    <div
+                      class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-4"
+                    >
+                      <svg
+                        class="w-5 h-5 text-purple-600"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fill-rule="evenodd"
+                          d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                          clip-rule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <div>
+                      <p class="font-medium">Address</p>
+                      <p class="text-gray-600">
+                        123 Paradise Beach Drive<br />Tropical Island, TI 12345
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Map Placeholder -->
+              <div
+                class="bg-gray-100 rounded-xl h-64 flex items-center justify-center"
+              >
+                <svg viewBox="0 0 400 200" class="w-full h-full rounded-xl">
+                  <rect width="400" height="200" fill="#E5E7EB" />
+                  <rect
+                    x="50"
+                    y="50"
+                    width="300"
+                    height="100"
+                    fill="#3B82F6"
+                    rx="10"
+                  />
+                  <circle cx="200" cy="100" r="20" fill="#EF4444" />
+                  <circle cx="200" cy="100" r="15" fill="#FFF" />
+                  <text
+                    x="200"
+                    y="105"
+                    text-anchor="middle"
+                    fill="#EF4444"
+                    font-size="12"
+                    font-weight="bold"
+                  >
+                    📍
+                  </text>
+                  <text
+                    x="200"
+                    y="170"
+                    text-anchor="middle"
+                    fill="#6B7280"
+                    font-size="14"
+                  >
+                    Paradise Resort Location
+                  </text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="bg-gray-50 rounded-xl p-8">
+              <h3 class="font-serif text-xl font-semibold mb-6">
+                Send us a Message
+              </h3>
+              <div
+                class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6"
+              >
+                <p class="text-yellow-800 text-sm">
+                  <strong>Demo Form:</strong> This is a sample contact form for
+                  demonstration purposes. In a real website, this would connect
+                  to a backend service to send emails.
+                </p>
+              </div>
+              <form class="space-y-6" onsubmit="handleContactForm(event)">
+                <div class="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2"
+                      >First Name</label
+                    >
+                    <input
+                      type="text"
+                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2"
+                      >Last Name</label
+                    >
+                    <input
+                      type="text"
+                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      required
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2"
+                    >Email</label
+                  >
+                  <input
+                    type="email"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    required
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2"
+                    >Phone</label
+                  >
+                  <input
+                    type="tel"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2"
+                    >Check-in Date</label
+                  >
+                  <input
+                    type="date"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2"
+                    >Message</label
+                  >
+                  <textarea
+                    rows="4"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    placeholder="Tell us about your dream vacation..."
+                  ></textarea>
+                </div>
+                <button
+                  type="submit"
+                  class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-300"
+                >
+                  Send Message
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-4 gap-8">
+          <div>
+            <h3 class="font-serif text-xl font-semibold mb-4">
+              Paradise Resort
+            </h3>
+            <p class="text-gray-300 mb-4">
+              Your gateway to tropical luxury and unforgettable experiences.
+            </p>
+            <div class="flex space-x-4">
+              <div
+                class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center"
+              >
+                <span class="text-xs">f</span>
+              </div>
+              <div
+                class="w-8 h-8 bg-blue-400 rounded-full flex items-center justify-center"
+              >
+                <span class="text-xs">t</span>
+              </div>
+              <div
+                class="w-8 h-8 bg-pink-600 rounded-full flex items-center justify-center"
+              >
+                <span class="text-xs">i</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-4">Quick Links</h4>
+            <ul class="space-y-2 text-gray-300">
+              <li>
+                <a href="#" class="hover:text-white transition duration-300"
+                  >About Us</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition duration-300"
+                  >Rooms & Suites</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition duration-300"
+                  >Dining</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition duration-300"
+                  >Activities</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-4">Services</h4>
+            <ul class="space-y-2 text-gray-300">
+              <li>
+                <a href="#" class="hover:text-white transition duration-300"
+                  >Spa & Wellness</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition duration-300"
+                  >Concierge</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition duration-300"
+                  >Transportation</a
+                >
+              </li>
+              <li>
+                <a href="#" class="hover:text-white transition duration-300"
+                  >Events</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-4">Contact Info</h4>
+            <ul class="space-y-2 text-gray-300">
+              <li>📧 info@paradiseresort.com</li>
+              <li>📞 +1 (555) 123-PARADISE</li>
+              <li>📍 123 Paradise Beach Drive</li>
+              <li>Tropical Island, TI 12345</li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300 text-sm"
+        >
+          <p>&copy; 2024 Paradise Resort & Spa. All rights reserved.</p>
+          <p class="mt-2">
+            Built with
+            <span class="inline-block text-purple-400 mx-1">💜</span>
+            by
+            <a
+              href="https://juldah.website"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-purple-400 hover:underline"
+            >
+              Dang
+            </a>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Room Modal -->
+    <div
+      id="roomModal"
+      class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4"
+    >
+      <div
+        class="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
+      >
+        <div class="p-6">
+          <div class="flex justify-between items-center mb-6">
+            <h2
+              id="modalTitle"
+              class="font-serif text-2xl font-bold text-gray-800"
+            ></h2>
+            <button
+              onclick="closeRoomModal()"
+              class="text-gray-500 hover:text-gray-700 text-2xl"
+            >
+              &times;
+            </button>
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-8">
+            <!-- Enlarged Image -->
+            <div class="relative">
+              <div
+                id="modalImage"
+                class="w-full h-80 bg-gray-100 rounded-lg overflow-hidden relative"
+              >
+                <!-- Main image will be inserted here -->
+              </div>
+
+              <!-- Navigation arrows -->
+              <button
+                id="prevImageBtn"
+                onclick="changeModalImage(-1)"
+                class="absolute left-2 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-2 rounded-full hover:bg-opacity-70 transition duration-300"
+              >
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                  <path
+                    fill-rule="evenodd"
+                    d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </button>
+              <button
+                id="nextImageBtn"
+                onclick="changeModalImage(1)"
+                class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-2 rounded-full hover:bg-opacity-70 transition duration-300"
+              >
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                  <path
+                    fill-rule="evenodd"
+                    d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </button>
+
+              <!-- Image counter -->
+              <div
+                class="absolute bottom-4 left-4 bg-black bg-opacity-50 text-white px-3 py-1 rounded-full text-sm"
+              >
+                <span id="imageCounter">1 / 5</span>
+              </div>
+
+              <div
+                class="absolute top-4 right-4 bg-white px-3 py-1 rounded-full shadow-lg"
+              >
+                <span id="modalPrice" class="font-bold text-gray-800"></span>
+              </div>
+
+              <!-- Thumbnail gallery -->
+              <div class="mt-4">
+                <div id="thumbnailGallery" class="flex gap-2 overflow-x-auto">
+                  <!-- Thumbnails will be inserted here -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Room Details -->
+            <div>
+              <div class="mb-6">
+                <h3 class="font-semibold text-lg mb-3">Room Features</h3>
+                <div id="modalFeatures" class="space-y-2 text-gray-600">
+                  <!-- Features will be inserted here -->
+                </div>
+              </div>
+
+              <div class="mb-6">
+                <h3 class="font-semibold text-lg mb-3">Amenities</h3>
+                <div
+                  id="modalAmenities"
+                  class="grid grid-cols-2 gap-2 text-sm text-gray-600"
+                >
+                  <!-- Amenities will be inserted here -->
+                </div>
+              </div>
+
+              <div class="mb-6">
+                <h3 class="font-semibold text-lg mb-3">Description</h3>
+                <p id="modalDescription" class="text-gray-600 leading-relaxed">
+                  <!-- Description will be inserted here -->
+                </p>
+              </div>
+
+              <div class="flex gap-4">
+                <button
+                  class="flex-1 bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-300"
+                >
+                  Book Now
+                </button>
+                <button
+                  class="flex-1 border border-blue-600 text-blue-600 py-3 rounded-lg font-semibold hover:bg-blue-50 transition duration-300"
+                >
+                  Check Availability
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // All gallery data including rooms, cottages, villas, amenities, dining, and activities
+      const roomData = {
+        sinta: {
+          title: "Sinta Room",
+          price: "₱2,500/night",
+          capacity: "2 guests",
+          features: [
+            "1 Double bed (Queen size)",
+            "Private bathroom with hot shower",
+            "Air conditioning",
+            "Ocean view window",
+          ],
+          amenities: [
+            "✓ Free WiFi",
+            "✓ Cable TV",
+            "✓ Mini refrigerator",
+            "✓ Coffee/tea maker",
+            "✓ Hair dryer",
+            "✓ Safe deposit box",
+            "✓ Complimentary toiletries",
+            "✓ Daily housekeeping",
+          ],
+          description:
+            "Perfect for couples seeking a romantic getaway. The Sinta Room features a comfortable double bed with premium linens, a private bathroom with modern fixtures, and a beautiful ocean view. The room includes a spacious wardrobe, bedside tables with reading lamps, and a cozy seating area by the window.",
+          images: [
+            "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1566665797739-1674de7a421a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80",
+            "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80",
+            "https://images.unsplash.com/photo-1584132967334-10e028bd69f7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80",
+          ],
+        },
+        lakan: {
+          title: "Lakan Room",
+          price: "₱3,200/night",
+          capacity: "2 guests",
+          features: [
+            "1 Double bed (King size)",
+            "Executive bathroom with bathtub",
+            "Premium air conditioning",
+            "Ocean view with curtains",
+            "Work desk area",
+          ],
+          amenities: [
+            "✓ Free high-speed WiFi",
+            "✓ Smart TV with streaming",
+            "✓ Mini bar",
+            "✓ Espresso machine",
+            "✓ Premium toiletries",
+            "✓ Bathrobes & slippers",
+            "✓ 24/7 room service",
+            "✓ Turndown service",
+          ],
+          description:
+            "An executive-level room designed for discerning couples. The Lakan Room offers enhanced comfort with a king-size bed, luxury bathroom with bathtub, elegant furnishings, and premium amenities. Features include a dedicated work area, premium linens, and sophisticated décor with traditional Filipino touches.",
+          images: [
+            "https://images.unsplash.com/photo-1618773928121-c32242e63f39?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1590490360182-c33d57733427?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80",
+            "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+          ],
+        },
+        dalisay: {
+          title: "Dalisay Room",
+          price: "₱4,000/night",
+          capacity: "3 guests",
+          features: [
+            "1 Queen bed",
+            "Extra sleeping space",
+            "Spacious bathroom",
+            "Large window with garden view",
+            "Seating area",
+          ],
+          amenities: [
+            "✓ Free WiFi",
+            "✓ Cable TV",
+            "✓ Mini refrigerator",
+            "✓ Coffee/tea facilities",
+            "✓ Extra towels & linens",
+            "✓ Hair dryer",
+            "✓ Safe deposit box",
+            "✓ Daily housekeeping",
+          ],
+          description:
+            "Ideal for small families or groups of friends. The Dalisay Room features a comfortable queen bed with additional sleeping space, making it perfect for up to 3 guests. The room includes a spacious bathroom, ample storage with wardrobes, and a comfortable seating area for relaxation.",
+          images: [
+            "https://images.unsplash.com/photo-1566665797739-1674de7a421a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80",
+            "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2058&q=80",
+            "https://images.unsplash.com/photo-1540518614846-7eded433c457?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2057&q=80",
+            "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+          ],
+        },
+        amihan: {
+          title: "Amihan Room",
+          price: "₱5,500/night",
+          capacity: "4 guests",
+          features: [
+            "2 Double beds",
+            "Family bathroom",
+            "Large window with natural light",
+            "Spacious floor area",
+            "Multiple storage areas",
+          ],
+          amenities: [
+            "✓ Free WiFi",
+            "✓ Large screen TV",
+            "✓ Mini refrigerator",
+            "✓ Coffee/tea station",
+            "✓ Extra pillows & blankets",
+            "✓ Hair dryer",
+            "✓ Safe deposit box",
+            "✓ Daily housekeeping",
+          ],
+          description:
+            "Perfect for families with children or two couples traveling together. The Amihan Room features two comfortable double beds with quality mattresses and linens. The room offers plenty of space to move around, multiple storage options, and a large bathroom suitable for family use.",
+          images: [
+            "https://images.unsplash.com/photo-1595576508898-0ad5c879a061?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2087&q=80",
+            "https://images.unsplash.com/photo-1631049552240-59c37f38802b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2065&q=80",
+            "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2058&q=80",
+          ],
+        },
+        hiraya: {
+          title: "Hiraya Quad",
+          price: "₱7,800/night",
+          capacity: "6 guests",
+          features: [
+            "4 beds across 2 floors",
+            "2 bathrooms (one per floor)",
+            "Staircase access to 2nd floor",
+            "Multiple windows",
+            "Spacious common area",
+          ],
+          amenities: [
+            "✓ Free WiFi on both floors",
+            "✓ TV on ground floor",
+            "✓ Large refrigerator",
+            "✓ Coffee/tea facilities",
+            "✓ Multiple wardrobes",
+            "✓ Hair dryers (both floors)",
+            "✓ Safe deposit box",
+            "✓ Daily housekeeping",
+          ],
+          description:
+            "A unique two-story accommodation perfect for large families or groups. The Hiraya Quad features four comfortable beds distributed across two floors, connected by an internal staircase. Each floor has its own bathroom and storage space, providing privacy and convenience for all guests.",
+          images: [
+            "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2058&q=80",
+            "https://images.unsplash.com/photo-1631049552240-59c37f38802b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1595576508898-0ad5c879a061?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2087&q=80",
+            "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80",
+          ],
+        },
+        diwa: {
+          title: "Diwa Suite",
+          price: "₱12,000/night",
+          capacity: "10 guests",
+          features: [
+            "2 Queen beds (ground floor)",
+            "2 Double beds (2nd floor)",
+            "Private terrace",
+            "2 full bathrooms",
+            "Living area",
+            "Kitchenette",
+          ],
+          amenities: [
+            "✓ Premium WiFi",
+            "✓ Smart TVs (both floors)",
+            "✓ Full-size refrigerator",
+            "✓ Microwave & kitchenette",
+            "✓ Premium linens",
+            "✓ Multiple wardrobes",
+            "✓ Hair dryers (both floors)",
+            "✓ Concierge service",
+          ],
+          description:
+            "The ultimate luxury accommodation for large groups or families. The Diwa Suite spans two floors with a private terrace, featuring four beds total - two queen beds on the ground floor and two double beds upstairs. Includes a fully equipped kitchenette, spacious living area, and premium amenities throughout.",
+          images: [
+            "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1618773928121-c32242e63f39?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1590490360182-c33d57733427?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80",
+            "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+          ],
+        },
+        bamboo: {
+          title: "Bamboo Cottage",
+          price: "₱3,500/night",
+          capacity: "4-6 guests",
+          features: [
+            "Traditional bamboo construction",
+            "2 Double beds",
+            "Private bathroom with shower",
+            "Covered porch area",
+            "Garden view windows",
+          ],
+          amenities: [
+            "✓ Free WiFi",
+            "✓ Cable TV",
+            "✓ Mini refrigerator",
+            "✓ Coffee/tea facilities",
+            "✓ Ceiling fan & AC",
+            "✓ Mosquito nets",
+            "✓ Outdoor seating",
+            "✓ Daily housekeeping",
+          ],
+          description:
+            "Experience authentic Filipino hospitality in our traditional Bamboo Cottage. Built with sustainable bamboo materials and modern amenities, this cottage offers a unique blend of cultural authenticity and comfort. The spacious porch provides a perfect spot for morning coffee while enjoying garden views.",
+          images: [
+            "https://images.unsplash.com/photo-1520637836862-4d197d17c90a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80",
+            "https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80",
+            "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1540518614846-7eded433c457?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2057&q=80",
+          ],
+        },
+        garden: {
+          title: "Garden Cottage",
+          price: "₱2,800/night",
+          capacity: "2-4 guests",
+          features: [
+            "1 Queen bed + sofa bed",
+            "Private bathroom",
+            "Garden terrace",
+            "Tropical garden surroundings",
+            "Natural ventilation",
+          ],
+          amenities: [
+            "✓ Free WiFi",
+            "✓ Cable TV",
+            "✓ Mini fridge",
+            "✓ Coffee/tea maker",
+            "✓ Air conditioning",
+            "✓ Garden furniture",
+            "✓ Complimentary toiletries",
+            "✓ Daily housekeeping",
+          ],
+          description:
+            "Nestled among lush tropical gardens, the Garden Cottage offers a peaceful retreat surrounded by nature. Wake up to the sounds of birds and enjoy your morning coffee on the private terrace. The cottage features comfortable accommodations with easy access to resort amenities.",
+          images: [
+            "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1520637836862-4d197d17c90a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80",
+            "https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80",
+            "https://images.unsplash.com/photo-1540518614846-7eded433c457?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2057&q=80",
+            "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+          ],
+        },
+        beachfront: {
+          title: "Beachfront Cottage",
+          price: "₱5,200/night",
+          capacity: "4-8 guests",
+          features: [
+            "3 Double beds",
+            "2 bathrooms",
+            "Direct beach access",
+            "Large oceanfront terrace",
+            "Panoramic ocean views",
+          ],
+          amenities: [
+            "✓ Premium WiFi",
+            "✓ Smart TV",
+            "✓ Full-size refrigerator",
+            "✓ Kitchenette",
+            "✓ Beach chairs & umbrellas",
+            "✓ Outdoor shower",
+            "✓ Premium toiletries",
+            "✓ Concierge service",
+          ],
+          description:
+            "The ultimate beachfront experience with direct access to pristine white sand beaches. This spacious cottage features multiple bedrooms, a large terrace perfect for sunset viewing, and all the amenities needed for a perfect beach vacation. Step directly from your door onto the sand.",
+          images: [
+            "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1520637836862-4d197d17c90a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80",
+            "https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80",
+          ],
+        },
+        // Villa data
+        "beachfront-villa": {
+          title: "Beachfront Villa",
+          price: "₱18,000/night",
+          capacity: "8-10 guests",
+          features: [
+            "4 King bedrooms",
+            "3 full bathrooms",
+            "Private beach access",
+            "Private infinity pool",
+            "Full kitchen & dining area",
+            "Living room with ocean view",
+          ],
+          amenities: [
+            "✓ Premium WiFi throughout",
+            "✓ Smart TVs in all rooms",
+            "✓ Full kitchen appliances",
+            "✓ Private pool maintenance",
+            "✓ Beach equipment included",
+            "✓ Daily housekeeping",
+            "✓ Personal concierge",
+            "✓ Premium toiletries",
+          ],
+          description:
+            "The ultimate luxury beachfront experience. This stunning villa offers direct beach access, a private infinity pool, and spacious accommodations for large groups. Perfect for special celebrations, family reunions, or luxury getaways with friends.",
+          images: [
+            "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1590490360182-c33d57733427?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80",
+            "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+          ],
+        },
+        "pool-villa": {
+          title: "Pool Villa",
+          price: "₱15,000/night",
+          capacity: "6-8 guests",
+          features: [
+            "3 King bedrooms",
+            "2 full bathrooms",
+            "Private infinity pool",
+            "Garden terrace",
+            "Outdoor dining area",
+            "Kitchenette",
+          ],
+          amenities: [
+            "✓ Premium WiFi",
+            "✓ Smart TVs",
+            "✓ Pool maintenance",
+            "✓ Garden furniture",
+            "✓ BBQ facilities",
+            "✓ Daily housekeeping",
+            "✓ Concierge service",
+            "✓ Premium amenities",
+          ],
+          description:
+            "Exclusive villa with a stunning private infinity pool surrounded by tropical gardens. Perfect for families or groups seeking privacy and luxury with easy access to resort facilities.",
+          images: [
+            "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1590490360182-c33d57733427?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80",
+            "https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80",
+            "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+          ],
+        },
+        "garden-villa": {
+          title: "Garden Villa",
+          price: "₱12,500/night",
+          capacity: "4-6 guests",
+          features: [
+            "2 King bedrooms",
+            "2 full bathrooms",
+            "Private garden",
+            "Outdoor terrace",
+            "Kitchenette",
+            "Living area",
+          ],
+          amenities: [
+            "✓ Free WiFi",
+            "✓ Cable TV",
+            "✓ Garden furniture",
+            "✓ Kitchen appliances",
+            "✓ Daily housekeeping",
+            "✓ Concierge service",
+            "✓ Premium toiletries",
+            "✓ Garden maintenance",
+          ],
+          description:
+            "Peaceful villa surrounded by lush tropical gardens. Ideal for those seeking tranquility and natural beauty while enjoying luxury accommodations and modern amenities.",
+          images: [
+            "https://images.unsplash.com/photo-1590490360182-c33d57733427?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80",
+            "https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1520637836862-4d197d17c90a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80",
+            "https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80",
+            "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+          ],
+        },
+        "presidential-villa": {
+          title: "Presidential Villa",
+          price: "₱25,000/night",
+          capacity: "12+ guests",
+          features: [
+            "6 King bedrooms",
+            "4 full bathrooms",
+            "Private beach section",
+            "Large infinity pool",
+            "Full kitchen & dining",
+            "Multiple living areas",
+            "Private butler service",
+          ],
+          amenities: [
+            "✓ Premium WiFi throughout",
+            "✓ Smart home system",
+            "✓ Full kitchen & bar",
+            "✓ Private beach area",
+            "✓ Pool & beach service",
+            "✓ 24/7 butler service",
+            "✓ Personal chef available",
+            "✓ Luxury transportation",
+          ],
+          description:
+            "The ultimate luxury experience. This presidential villa offers unmatched privacy, space, and service. Perfect for large groups, special events, or those seeking the absolute finest in resort accommodations.",
+          images: [
+            "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1590490360182-c33d57733427?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80",
+            "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+          ],
+        },
+        "sunset-villa": {
+          title: "Sunset Villa",
+          price: "₱14,000/night",
+          capacity: "2-4 guests",
+          features: [
+            "1 King bedroom",
+            "1 full bathroom",
+            "Panoramic sunset views",
+            "Private jacuzzi",
+            "Romantic terrace",
+            "Kitchenette",
+          ],
+          amenities: [
+            "✓ Premium WiFi",
+            "✓ Smart TV",
+            "✓ Jacuzzi maintenance",
+            "✓ Romantic amenities",
+            "✓ Champagne service",
+            "✓ Daily housekeeping",
+            "✓ Concierge service",
+            "✓ Premium toiletries",
+          ],
+          description:
+            "Perfect for romantic getaways with unobstructed sunset views and a private jacuzzi. This intimate villa offers luxury and privacy for couples seeking a memorable experience.",
+          images: [
+            "https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80",
+            "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1590490360182-c33d57733427?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80",
+            "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+          ],
+        },
+        "family-villa": {
+          title: "Family Villa",
+          price: "₱16,500/night",
+          capacity: "8-12 guests",
+          features: [
+            "4 bedrooms (mix of King & Queen)",
+            "3 full bathrooms",
+            "Large living area",
+            "Full kitchen",
+            "Kids play area",
+            "Family pool",
+          ],
+          amenities: [
+            "✓ Family WiFi package",
+            "✓ Multiple TVs",
+            "✓ Full kitchen appliances",
+            "✓ Kids amenities",
+            "✓ Pool safety equipment",
+            "✓ Daily housekeeping",
+            "✓ Babysitting service",
+            "✓ Family concierge",
+          ],
+          description:
+            "Designed specifically for large families with children. Features kid-friendly amenities, safety features, and spacious accommodations to ensure everyone has a comfortable and enjoyable stay.",
+          images: [
+            "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2058&q=80",
+            "https://images.unsplash.com/photo-1595576508898-0ad5c879a061?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2087&q=80",
+            "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+            "https://images.unsplash.com/photo-1590490360182-c33d57733427?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80",
+          ],
+        },
+      };
+
+      // Global variables for image gallery
+      let currentRoomType = "";
+      let currentImageIndex = 0;
+
+      // Tab Navigation
+      function showTab(tabName) {
+        // Hide all tab contents
+        const tabContents = document.querySelectorAll(".tab-content");
+        tabContents.forEach((content) => {
+          content.classList.remove("active");
+        });
+
+        // Remove active class from all nav links
+        const navLinks = document.querySelectorAll(".nav-link");
+        navLinks.forEach((link) => {
+          link.classList.remove("active");
+        });
+
+        // Show selected tab content
+        document.getElementById(tabName).classList.add("active");
+
+        // Add active class to clicked nav link
+        event.target.classList.add("active");
+      }
+
+      // Gallery Tab Navigation
+      function showGalleryTab(tabName) {
+        // Hide all gallery tab contents
+        const galleryTabs = document.querySelectorAll(".gallery-tab-content");
+        galleryTabs.forEach((tab) => {
+          tab.style.display = "none";
+          tab.classList.remove("active");
+        });
+
+        // Remove active class from all gallery tab buttons
+        const galleryBtns = document.querySelectorAll(".gallery-tab-btn");
+        galleryBtns.forEach((btn) => {
+          btn.classList.remove("active", "bg-blue-600", "text-white");
+          btn.classList.add("text-gray-600");
+        });
+
+        // Show selected gallery tab
+        const selectedTab = document.getElementById(tabName + "-gallery");
+        if (selectedTab) {
+          selectedTab.style.display = "block";
+          selectedTab.classList.add("active");
+        }
+
+        // Add active class to clicked button
+        if (event && event.target) {
+          event.target.classList.add("active", "bg-blue-600", "text-white");
+          event.target.classList.remove("text-gray-600");
+        }
+      }
+
+      // Room Modal Functions
+      function openRoomModal(roomType) {
+        const room = roomData[roomType];
+        if (!room) return;
+
+        // Set global variables
+        currentRoomType = roomType;
+        currentImageIndex = 0;
+
+        // Set modal content
+        document.getElementById("modalTitle").textContent = room.title;
+        document.getElementById("modalPrice").textContent = room.price;
+
+        // Initialize image gallery
+        updateModalImage();
+        createThumbnailGallery();
+
+        // Set features
+        const featuresContainer = document.getElementById("modalFeatures");
+        featuresContainer.innerHTML = room.features
+          .map(
+            (feature) =>
+              `<div class="flex items-center"><span class="text-blue-600 mr-2">•</span>${feature}</div>`
+          )
+          .join("");
+
+        // Set amenities
+        const amenitiesContainer = document.getElementById("modalAmenities");
+        amenitiesContainer.innerHTML = room.amenities
+          .map((amenity) => `<div class="text-sm">${amenity}</div>`)
+          .join("");
+
+        // Set description
+        document.getElementById("modalDescription").textContent =
+          room.description;
+
+        // Show modal
+        document.getElementById("roomModal").classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+      }
+
+      function updateModalImage() {
+        const room = roomData[currentRoomType];
+        if (!room || !room.images) return;
+
+        const modalImage = document.getElementById("modalImage");
+        const imageCounter = document.getElementById("imageCounter");
+
+        modalImage.innerHTML = `<img src="${room.images[currentImageIndex]}" alt="${room.title}" class="w-full h-full object-cover rounded-lg">`;
+        imageCounter.textContent = `${currentImageIndex + 1} / ${
+          room.images.length
+        }`;
+      }
+
+      function createThumbnailGallery() {
+        const room = roomData[currentRoomType];
+        if (!room || !room.images) return;
+
+        const thumbnailGallery = document.getElementById("thumbnailGallery");
+        thumbnailGallery.innerHTML = room.images
+          .map(
+            (image, index) =>
+              `<img src="${image}" 
+                      alt="${room.title} ${index + 1}" 
+                      class="w-16 h-16 object-cover rounded cursor-pointer border-2 ${
+                        index === currentImageIndex
+                          ? "border-blue-500"
+                          : "border-gray-300"
+                      } hover:border-blue-400 transition duration-300" 
+                      onclick="selectThumbnail(${index})">`
+          )
+          .join("");
+      }
+
+      function selectThumbnail(index) {
+        currentImageIndex = index;
+        updateModalImage();
+        createThumbnailGallery(); // Refresh to update active thumbnail
+      }
+
+      function changeModalImage(direction) {
+        const room = roomData[currentRoomType];
+        if (!room || !room.images) return;
+
+        currentImageIndex += direction;
+
+        // Loop around if at the beginning or end
+        if (currentImageIndex < 0) {
+          currentImageIndex = room.images.length - 1;
+        } else if (currentImageIndex >= room.images.length) {
+          currentImageIndex = 0;
+        }
+
+        updateModalImage();
+        createThumbnailGallery(); // Refresh to update active thumbnail
+      }
+
+      function closeRoomModal() {
+        document.getElementById("roomModal").classList.add("hidden");
+        document.body.style.overflow = "auto";
+      }
+
+      // Contact Form Handler
+      function handleContactForm(event) {
+        event.preventDefault();
+        alert(
+          "Thank you for your message! This is a demo form. In a real website, your message would be sent to our reservations team."
+        );
+      }
+
+      // Counter Animation Function
+      function animateCounters() {
+        const counters = document.querySelectorAll(".counter");
+
+        counters.forEach((counter) => {
+          const target = parseInt(counter.getAttribute("data-target"));
+          const duration = 2000; // 2 seconds
+          const startTime = performance.now();
+
+          const updateCounter = (currentTime) => {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+
+            // Easing function for smooth animation
+            const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+            const current = Math.floor(easeOutQuart * target);
+
+            counter.textContent = current;
+
+            if (progress < 1) {
+              requestAnimationFrame(updateCounter);
+            } else {
+              counter.textContent = target; // Ensure final value is exact
+            }
+          };
+
+          requestAnimationFrame(updateCounter);
+        });
+      }
+
+      // Intersection Observer for counter animation
+      function setupCounterObserver() {
+        const countersContainer = document.querySelector(
+          "#about .grid.grid-cols-2"
+        );
+
+        if (!countersContainer) return;
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                animateCounters();
+                observer.unobserve(entry.target); // Only animate once
+              }
+            });
+          },
+          {
+            threshold: 0.3, // Trigger when 30% of the counters are visible
+            rootMargin: "0px 0px -50px 0px", // Start animation a bit before fully visible
+          }
+        );
+
+        observer.observe(countersContainer);
+      }
+
+      // Smooth scrolling for navigation
+      document.addEventListener("DOMContentLoaded", function () {
+        // Add smooth scrolling behavior
+        document.documentElement.style.scrollBehavior = "smooth";
+
+        // Initialize gallery tabs
+        const firstGalleryBtn = document.querySelector(".gallery-tab-btn");
+        if (firstGalleryBtn) {
+          firstGalleryBtn.classList.add("active", "bg-blue-600", "text-white");
+        }
+
+        // Setup counter animation observer
+        setupCounterObserver();
+
+        // Close modal when clicking outside
+        document
+          .getElementById("roomModal")
+          .addEventListener("click", function (e) {
+            if (e.target === this) {
+              closeRoomModal();
+            }
+          });
+
+        // Keyboard navigation for image gallery
+        document.addEventListener("keydown", function (e) {
+          if (document.getElementById("roomModal").classList.contains("hidden"))
+            return;
+
+          if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            changeModalImage(-1);
+          } else if (e.key === "ArrowRight") {
+            e.preventDefault();
+            changeModalImage(1);
+          } else if (e.key === "Escape") {
+            e.preventDefault();
+            closeRoomModal();
+          }
+        });
+      });
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'969edacf44bbbc4b',t:'MTc1NDMxODg5Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
